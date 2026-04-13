@@ -1,0 +1,31 @@
+@startuml
+' Sequence diagram from Main.main(), compatible with recent PlantUML versions.
+hide footbox
+skinparam responseMessageBelowArrow true
+
+actor "main : Main" as Main
+boundary "view : View" as view
+entity "model : Model" as model
+control "controller : Controller" as controller
+
+create view
+Main -> view : 1 new View()
+
+create model
+Main -> model : 2 new Model()
+
+create controller
+Main -> controller : 3 new Controller(view, model)
+
+Main -> controller : 4 proceed()
+activate controller
+
+controller -> model : 4.1 getMessage()
+activate model
+model --> controller : 4.1.1 message : String
+deactivate model
+
+controller -> view : 4.2 displayMessage(message)
+deactivate controller
+@enduml
+
